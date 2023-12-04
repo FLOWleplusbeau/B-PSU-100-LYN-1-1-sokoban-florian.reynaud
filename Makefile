@@ -6,7 +6,12 @@
 ##
 
 SRC	=	src/main.c	\
-		src/game.c	\
+		src/game/do_event.c	\
+		src/game/do_game.c	\
+		src/game/game_loop.c	\
+		src/game/get_player_pos.c	\
+		src/game/move_player.c	\
+		src/game/is_game_win.c	\
 		src/map/get_map.c	\
 		src/map/get_file_buff.c	\
 		src/map/get_game_map.c	\
