@@ -21,5 +21,5 @@ int do_game(char *map_path)
     get_player_pos(&game);
     rv = game_loop(&game);
     free_map(&game.map);
-    return 0;
+    return rv;
 }

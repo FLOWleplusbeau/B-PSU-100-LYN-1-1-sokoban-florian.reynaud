@@ -9,12 +9,25 @@
 #include "../../include/sokoban.h"
 #include <ncurses.h>
 
+static void put_error_message(int height, int width)
+{
+    char *message = "Please make terminal larger\n";
+    int length = my_strlen(message);
+
+    move((height / 2), (width - length) / 2);
+    printw(message);
+}
+
 static void put_map(WINDOW *stdscr, map_t *map)
 {
     int height;
     int width;
 
     getmaxyx(stdscr, height, width);
+    if (height < map->max_y || width < map->max_x){
+        put_error_message(height, width);
+        return;
+    }
     for (int i = 0; map->game_map[i] != NULL; i++){
         move((height / 2 - map->max_y / 2) + i, (width / 2 - map->max_x / 2));
         printw("%s\n", map->game_map[i]);
@@ -27,15 +40,16 @@ int game_loop(game_t *game)
 
     initscr();
     noecho();
+    curs_set(false);
     put_map(stdscr, &game->map);
     do {
         ch_code = getch();
         clear();
         do_event(game, ch_code);
         put_map(stdscr, &game->map);
-    }while (! is_game_win(game));
+    }while (! is_game_win(game) && ! is_game_loose(game));
     endwin();
-    if (is_game_win){
+    if (is_game_win(game)){
         return 0;
     } else {
         return 1;

@@ -42,6 +42,7 @@ int game_loop(game_t *game);
 void get_player_pos(game_t *game);
 void move_player(game_t *game, int x, int y);
 int is_game_win(game_t *game);
+int is_game_loose(game_t *game);
 void restart_game(game_t *game);
 
 #endif /* !SOKOBAN_H_ */
