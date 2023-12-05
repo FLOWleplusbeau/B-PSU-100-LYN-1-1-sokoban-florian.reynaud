@@ -29,7 +29,7 @@ static void put_map(WINDOW *stdscr, map_t *map)
         return;
     }
     for (int i = 0; map->game_map[i] != NULL; i++){
-        move((height / 2 - map->max_y / 2) + i, (width / 2 - map->max_x / 2));
+        move((height - map->max_y) / 2 + i, (width - map->max_x) / 2);
         printw("%s\n", map->game_map[i]);
     }
 }

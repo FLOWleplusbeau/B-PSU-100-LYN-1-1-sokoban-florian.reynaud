@@ -50,6 +50,7 @@ map_t get_map(char *map_path)
     map.game_map = get_game_map(file_buff, map.max_x, map.max_y);
     map.start_map = get_game_map(file_buff, map.max_x, map.max_y);
     map.base_map = get_base_map(map.game_map, map.max_x, map.max_y);
+    map_is_valid(&map);
     free(file_buff);
     return map;
 }

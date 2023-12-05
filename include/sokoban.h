@@ -35,6 +35,7 @@ char **get_game_map(char *file_buff, int max_x, int max_y);
 char **get_base_map(char **game_map, int max_x, int max_y);
 void free_map(map_t *map);
 void free_game_map(char **map);
+void map_is_valid(map_t *map);
 
 void do_event(game_t *game, int ch_code);
 int do_game(char *map_path);

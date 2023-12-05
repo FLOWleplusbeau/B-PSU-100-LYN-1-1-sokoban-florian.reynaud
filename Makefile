@@ -15,6 +15,7 @@ SRC	=	src/main.c	\
 		src/game/is_game_loose.c	\
 		src/game/restart_game.c	\
 		src/map/get_map.c	\
+		src/map/map_is_valid.c	\
 		src/map/get_file_buff.c	\
 		src/map/get_game_map.c	\
 		src/map/get_base_map.c	\
