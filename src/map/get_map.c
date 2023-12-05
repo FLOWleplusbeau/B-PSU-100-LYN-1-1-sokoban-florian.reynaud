@@ -48,6 +48,7 @@ map_t get_map(char *map_path)
     map.max_x = get_max_x(file_buff);
     map.max_y = get_max_y(file_buff);
     map.game_map = get_game_map(file_buff, map.max_x, map.max_y);
+    map.start_map = get_game_map(file_buff, map.max_x, map.max_y);
     map.base_map = get_base_map(map.game_map, map.max_x, map.max_y);
     free(file_buff);
     return map;

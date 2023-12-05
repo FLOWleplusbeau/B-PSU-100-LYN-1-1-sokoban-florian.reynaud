@@ -20,7 +20,7 @@ static void put_map(WINDOW *stdscr, map_t *map)
     }
 }
 
-void game_loop(game_t *game)
+int game_loop(game_t *game)
 {
     int ch_code;
 
@@ -32,6 +32,11 @@ void game_loop(game_t *game)
         clear();
         do_event(game, ch_code);
         put_map(stdscr, &game->map);
-    }while (ch_code != ' ' && ! is_game_win(game));
+    }while (! is_game_win(game));
     endwin();
+    if (is_game_win){
+        return 0;
+    } else {
+        return 1;
+    }
 }

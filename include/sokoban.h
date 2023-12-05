@@ -18,6 +18,7 @@ typedef struct map_s{
     int max_y;
     int is_valid;
     char **game_map;
+    char **start_map;
     char **base_map;
 }map_t;
 
@@ -33,12 +34,14 @@ char *get_file_buff(char *file_path);
 char **get_game_map(char *file_buff, int max_x, int max_y);
 char **get_base_map(char **game_map, int max_x, int max_y);
 void free_map(map_t *map);
+void free_game_map(char **map);
 
 void do_event(game_t *game, int ch_code);
 int do_game(char *map_path);
-void game_loop(game_t *game);
+int game_loop(game_t *game);
 void get_player_pos(game_t *game);
 void move_player(game_t *game, int x, int y);
 int is_game_win(game_t *game);
+void restart_game(game_t *game);
 
 #endif /* !SOKOBAN_H_ */

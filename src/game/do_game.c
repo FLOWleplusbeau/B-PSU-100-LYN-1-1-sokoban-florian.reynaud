@@ -11,6 +11,7 @@
 int do_game(char *map_path)
 {
     game_t game;
+    int rv = 0;
 
     game.map = get_map(map_path);
     if (! game.map.is_valid){
@@ -18,7 +19,7 @@ int do_game(char *map_path)
         return 84;
     }
     get_player_pos(&game);
-    game_loop(&game);
+    rv = game_loop(&game);
     free_map(&game.map);
     return 0;
 }

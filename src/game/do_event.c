@@ -7,6 +7,7 @@
 
 #include "../../include/my.h"
 #include "../../include/sokoban.h"
+#include <stdlib.h>
 
 void do_event(game_t *game, int ch_code)
 {
@@ -22,6 +23,9 @@ void do_event(game_t *game, int ch_code)
         break;
     case 68:
         move_player(game, -1, 0);
+        break;
+    case ' ':
+        restart_game(game);
         break;
     }
 }
