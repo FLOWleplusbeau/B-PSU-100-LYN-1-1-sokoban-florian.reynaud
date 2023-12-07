@@ -49,9 +49,9 @@ int game_loop(game_t *game)
         put_map(stdscr, &game->map);
     }while (! is_game_win(game) && ! is_game_loose(game));
     endwin();
-    if (is_game_win(game)){
-        return 0;
-    } else {
+    if (is_game_loose(game)){
         return 1;
+    } else {
+        return 0;
     }
 }
