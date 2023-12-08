@@ -47,7 +47,7 @@ int game_loop(game_t *game)
         clear();
         do_event(game, ch_code);
         put_map(stdscr, &game->map);
-    }while (! is_game_win(game) && ! is_game_loose(game) && ch_code != 27);
+    }while (! is_game_win(game) && ! is_game_loose(game));
     endwin();
     if (is_game_loose(game)){
         return 1;
